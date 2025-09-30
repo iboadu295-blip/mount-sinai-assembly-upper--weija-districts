@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mount Sinai Assembly — The Church of Pentecost</title>
+  <meta name="description" content="Mount Sinai Assembly (Upper Weija District) — The Church of Pentecost. Worship, prayer, ministries, events, sermons and giving." />
+  <style>
+    /* ===========================
+       Internal CSS — single-file
+       Colors: blue, red, white
+    ============================ */
+    /* ===========================
+   Enhanced CSS — vibrant & attractive
+=========================== */
+/* ===========================
+   Enhanced CSS — vibrant & attractive with search bar in nav
+=========================== */
+:root{
+  --blue:#0b4f8a;
+  --dark-blue:#083056;
+  --red:#c62828;
+  --white:#ffffff;
+  --muted:#6b7280;
+  --card:#fbfbfb;
+  --accent:#ffcc00;
+  --accent-dark:#e6b800;
+  --highlight:#ff6f61;
+  --link:#1e90ff;
+  --maxw:1100px;
+  --gap:18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#f8f9fa;color:#111;line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* Container */
+.container{width:92%;max-width:var(--maxw);margin:0 auto;padding:28px 0}
+
+/* Header */
+.site-header{position:sticky;top:0;background:linear-gradient(180deg,var(--dark-blue),var(--blue));color:var(--white);z-index:80;box-shadow:0 6px 25px rgba(0,0,0,.25)}
+.header-inner{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo-img{height:56px;width:auto;border-radius:6px;background:var(--white);padding:4px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.church-title{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
+.church-title h1{font-size:18px;letter-spacing:.2px;margin-bottom:2px;color:var(--accent)}
+.church-title p{font-size:13px;opacity:.9;margin:0;font-style:italic;color:var(--highlight)}
+
+/* Nav & search */
+.header-right{display:flex;align-items:center;gap:12px;margin-left:auto;position:relative}
+.nav{display:flex;align-items:center;gap:8px;position:relative}
+.nav ul{list-style:none;display:flex;gap:8px;align-items:center}
+.nav a{color:var(--white);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;display:inline-block;transition:all 0.3s ease}
+.nav a:hover,.nav a.active{background:var(--white);color:var(--dark-blue);transform:translateY(-2px)}
+.btn-give{background:var(--red);color:var(--white);padding:8px 14px;border-radius:8px;font-weight:700;transition:all 0.3s ease}
+.btn-give:hover{background:#a21d1d;transform:translateY(-2px)}
+
+/* Search bar inside nav */
+.nav .search-inline{
+  display:inline-flex;
+  align-items:center;
+  margin-left:12px; /* spacing from nav links */
+  background:var(--white);
+  padding:3px;
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.nav .search-inline input[type="search"]{
+  padding:5px 10px;
+  border:1px solid #ccc;
+  border-radius:4px 0 0 4px;
+  outline:none;
+}
+.nav .search-inline button{
+  padding:5px 10px;
+  border:1px solid #ccc;
+  border-left:none;
+  border-radius:0 4px 4px 0;
+  background-color:#1e90ff;
+  color:white;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+.nav .search-inline button:hover{
+  background-color:#0056b3;
+}
+
+/* Mobile toggle */
+#nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--white);padding:8px;border-radius:8px;cursor:pointer;transition:all 0.3s ease}
+#nav-toggle:hover{background:rgba(255,255,255,0.1)}
+
+/* Hero */
+.hero{background:linear-gradient(0deg, rgba(8,48,86,.55), rgba(8,48,86,.4)), url('hero.jpg') center/cover no-repeat;color:var(--white);padding:80px 16px;text-align:center;text-shadow:1px 1px 8px rgba(0,0,0,.4)}
+.hero .inner{max-width:980px;margin:0 auto}
+.hero h2{font-size:36px;margin-bottom:12px;color:#ffd700;text-shadow:2px 2px 6px rgba(0,0,0,.5)}
+.hero p{font-size:18px;margin-bottom:18px;font-style:italic;color:#fff}
+.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;transition:all 0.3s ease}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:var(--accent-dark);color:#fff;transform:translateY(-2px)}
+.btn-outline{border:2px solid rgba(255,255,255,0.9);color:var(--white);background:transparent}
+.btn-outline:hover{background:rgba(255,255,255,0.1);color:var(--accent);transform:translateY(-2px)}
+
+/* Sections */
+section{padding:42px 0}
+h3{color:var(--dark-blue);margin-bottom:12px}
+h4{color:var(--blue)}
+.intro-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start}
+.card{background:linear-gradient(135deg, #ffffff, #f1f6ff);padding:18px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.1);transition:all 0.3s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.services ul,.announcements ul,.events-list{list-style:disc inside;color:var(--muted)}
+.min-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.min-card{background:linear-gradient(135deg, #ffefba, #ffffff);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(10,15,30,.05);transition:all 0.3s ease}
+.min-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.sermon-list{display:grid;gap:12px}
+
+/* Contact strip */
+.contact-strip{background:linear-gradient(90deg,#1e3c72,#2a5298);color:var(--white);padding:30px;border-radius:12px;margin-top:12px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.contact-grid{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+/* Footer */
+footer{background:#021824;color:var(--white);padding:18px;text-align:center;margin-top:22px;border-top:4px solid var(--accent);text-shadow:1px 1px 2px rgba(0,0,0,.3)}
+
+/* Utilities */
+.muted{color:var(--muted);font-size:14px}
+.meta{color:var(--muted);font-size:13px}
+a.link{color:var(--highlight);font-weight:600}
+a.link:hover{color:var(--accent-dark);text-decoration:underline}
+
+/* Small screens */
+@media (max-width:900px){
+  .church-title{display:none}
+  .intro-grid{grid-template-columns:1fr}
+  .header-inner{padding:10px}
+  .nav .search-inline input[type="search"]{width:100px}
+}
+@media (max-width:720px){
+  #nav-toggle{display:inline-block}
+  .nav ul{display:none;position:absolute;right:12px;top:72px;background:linear-gradient(180deg,var(--dark-blue),var(--blue));border-radius:10px;padding:12px;box-shadow:0 12px 30px rgba(2,8,20,.3)}
+  .nav ul.open{display:flex;flex-direction:column;gap:8px}
+  .nav .search-inline{display:none}
+  .logo-img{height:48px}
+  .hero h2{font-size:26px}
+  .hero p{font-size:15px}
+}
+
+/* Form elements */
+input, textarea, select{font:inherit;border:1px solid #e6e8eb;padding:10px;border-radius:6px;outline:none}
+button[type="submit"]{background:var(--blue);color:#fff;border:0;padding:10px 12px;border-radius:6px;cursor:pointer;transition:all 0.3s ease}
+button[type="submit"]:hover{background:var(--dark-blue);transform:translateY(-2px)}
+.notice{background:#e6ffed;border:1px solid #bde8c7;padding:10px;border-radius:6px;color:#0a3d1a;margin-top:12px}
+
+/* Page helper */
+.page{display:none}
+.page.active{display:block}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="#" id="home-link" aria-label="home">
+          <img src="CHURCH LOGO.jpg" width="60" height="60" alt="Mount Sinai Assembly logo" class="logo-img">
+        </a>
+      </div>
+  
+      <div class="church-title" aria-hidden="true">
+        <h1>The Church of Pentecost</h1>
+        <p>Mount Sinai Assembly — Upper Weija District</p>
+      </div>
+  
+      <div class="header-right">
+        <nav class="nav" role="navigation" aria-label="Main">
+          <button id="nav-toggle" aria-expanded="false" aria-label="Toggle menu">☰</button>
+          <ul id="nav-list">
+            <li><a href="#" data-page="home" class="active">Home</a></li>
+            <li><a href="#" data-page="our-story">Our Story</a></li>
+            <li><a href="#" data-page="ministries">Ministries</a></li>
+            <li><a href="#" data-page="events">Events</a></li>
+            <li><a href="#" data-page="sermons">Sermons</a></li>
+            <li><a href="#" data-page="contact">Contact</a></li>
+            <li><a href="#" data-page="giving" class="btn-give">Give</a></li>
+          </ul>
+        </nav>
+  
+        <!-- Search bar -->
+        <form class="search-inline" role="search" onsubmit="return false;" title="Search site">
+          <input id="site-search" type="search" placeholder="Search..." aria-label="Search site">
+          <button id="search-btn" type="button" aria-label="Search">Go</button>
+        </form>
+      </div>
+    </div>
+  </header>
+  
+
+  <!-- MAIN (all pages included here; JS shows/hides pages) -->
+  <main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="inner">
+          <h2>Welcome to Mount Sinai Assembly<br>Upper Weija District</h2>
+          <p>“Arise and shine, for your light has come.” — Isaiah 60:1</p>
+          <div class="actions">
+            <a href="#" class="btn btn-primary" data-page="our-story">Discover Us</a>
+            <a href="#" class="btn btn-outline" data-page="events">Upcoming Events</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADERSHIP -->
+<section class="container" style="margin-top:40px;">
+  <h3>Our Leadership</h3>
+  <div class="min-grid" style="margin-top:12px;">
+    <!-- District Pastor -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      <p style="margin-top:10px;font-weight:600;">District Pastor</p>
+    </div>
+
+   <!-- Local Presiding Elder -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      <h4>Mr. Emmanuel Obeng</h4>
+      <p style="margin-top:10px;font-weight:600;">Local Presiding Elder</p>
+    </div>
+
+     <!-- Youth Local Team Leader -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      <h4>Deacon Eric Tetteh</h4>
+      <p style="margin-top:10px;font-weight:600;">Local Youth Leader</p>
+    </div>
+
+    <!-- Children Ministry Leader -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      <h4>Miss. Belinda Danso</h4>
+      <p style="margin-top:10px;font-weight:600;">Children Ministry Leader</p>
+    </div>
+
+    <!-- Local Woman Leader -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      
+      <p style="margin-top:10px;font-weight:600;"> Deaconess [Woman Leader]</p>
+    </div>
+
+    <!-- Local Choir Team Leader -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      <h4>Minister Essel</h4>
+      <p style="margin-top:10px;font-weight:600;">Choir Leader</p>
+    </div>
+
+     <!-- Local Man Leader -->
+    <div class="min-card card" style="text-align:center;">
+      <div style="width:150px;height:150px;margin:0 auto;background:#e6e6e6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#555;">Photo</div>
+      <p style="margin-top:10px;font-weight:600;">Youth Leader</p>
+    </div>
+
+    <div class="min-card card" style="text-align:center;">
+      <img src="pic.jpg" alt="Isaac Opoku Boadu" style="width:155px;height:155px;border-radius:50%;object-fit:cover;display:block;margin:0 auto;">
+      <h4>Isaac Opoku Boadu</h4>
+      <p style="margin-top:10px;font-weight:600;">Church Website Creator</p>
+    </div>
+    
+
+  </div>
+</section>
+
+      <div class="container">
+        <section class="intro-grid">
+          <article class="card">
+            <h3>Welcome Message</h3>
+            <p>We warmly welcome you to Mount Sinai Assembly — Upper Weija District. Our passion is prayer, the Word, and community transformation. Join us in worship and fellowship.</p>
+            <p><a href="#" data-page="our-story" class="link">Read our full story →</a></p>
+          </article>
+
+          <aside class="card">
+            <h3>Service Times</h3>
+            <ul class="services">
+              <li><strong>Sunday Worship:</strong> 8:30 AM & 10:30 AM</li>
+              <li><strong>Midweek Bible Study:</strong> Monday 6:30 PM</li>
+              <li><strong>Prayer Meeting:</strong> Friday 6:30 PM</li>
+              <li><strong>Children’s Service:</strong> Sunday 6:30 AM</li>
+            </ul>
+            <p class="muted">Location: Upper Weija, Accra</p>
+          </aside>
+        </section>
+
+        <section>
+          <h3>Our Ministries</h3>
+          <div class="min-grid">
+            <div class="min-card"><h4>Youth</h4><p>Programs for ages 12–35 with Bible study & outreach.</p></div>
+            <div class="min-card"><h4>Women</h4><p>Fellowship, training and community service.</p></div>
+            <div class="min-card"><h4>Children</h4><p>Safe, age-appropriate worship & learning.</p></div>
+            <div class="min-card"><h4>Music & Worship</h4><p>Leading the church into God’s presence through music.</p></div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Announcements</h3>
+          <div class="card announcements">
+            <ul>
+              <li><strong>District All Night Service:</strong> Oct 20 — 25. All members invited.</li>
+              <!--
+              <li><strong>Youth All-Night:</strong> Fri, Oct 4 — 10PM to 6AM.</li>
+              <li><strong>Women’s Health Outreach:</strong> Nov 2 — Volunteers needed.</li>
+            -->
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section id="our-story" class="page">
+      <div class="hero" style="padding:48px 16px;">
+        <div class="inner"><h2>Our Story</h2><p>Learn about our mission, vision, and journey as a church family.</p></div>
+      </div>
+
+      <div class="container">
+        <article class="card">
+          <h3>Who We Are</h3>
+          <p>Mount Sinai Assembly, part of The Church of Pentecost (Upper Weija District), exists to glorify God through worship, discipleship, and service to the community. Our fellowship is built on prayer, the Word of God, and love for one another.</p>
+        </article>
+
+        <article class="card" style="margin-top:16px">
+          <h3>Mission & Vision</h3>
+          <p><strong>Mission:</strong> To proclaim Christ and establish responsible and Spirit-filled Christians who will impact every sphere of life with the values and principles of the Kingdom of God.</p>
+          <p><strong>Vision:</strong> A church where members live in holiness, demonstrate genuine love, and are committed to evangelism and community transformation.</p>
+        </article>
+
+        <article class="card" style="margin-top:16px">
+          <h3>History</h3>
+          <p>Mount Sinai Assembly was planted as part of the Upper Weija District of The Church of Pentecost. From humble beginnings the assembly has grown into a vibrant congregation that continues to raise Christ-like leaders for generations.</p>
+        </article>
+
+        <article class="card" style="margin-top:16px">
+          <h3>Leadership</h3>
+          <ul class="muted">
+            <li>District Pastor:  [Name]</li>
+            <li>Presiding Elder: Elder [Name]</li>
+            <li>Youth Leader: Deacon [Name]</li>
+            <li>Women’s Ministry Leader: Deaconess [Name]</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- MINISTRIES -->
+    <section id="ministries" class="page">
+      <div class="container">
+        <h2>Ministries</h2>
+        <div class="min-grid" style="margin-top:12px">
+          <div class="min-card card"><h4 id="youth">Youth Ministry</h4><p>Equipping young people with biblical foundations, leadership training, and outreach opportunities.</p></div>
+          <div class="min-card card"><h4 id="women">Women's Ministry</h4><p>Fellowship, support, and empowerment for the women of the assembly.</p></div>
+          <div class="min-card card"><h4 id="children">Children's Ministry</h4><p>Vibrant, age-appropriate Bible teaching and worship for children.</p></div>
+          <div class="min-card card"><h4 id="music">Music & Worship</h4><p>Leading the congregation into God’s presence through praise, worship, and music ministry.</p></div>
+          <div class="min-card card"><h4>Outreach</h4><p>Community evangelism, medical outreaches, and social impact programs.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events" class="page">
+      <div class="container">
+        <h2>Events</h2>
+        <div class="card" style="margin-top:12px">
+          <ul class="events-list">
+            <li><strong>District Revival:</strong> Oct 20 — 25, 2025</li>
+            <li><strong>Youth All-Night Prayer:</strong> Oct 4, 2025</li>
+            <li><strong>Women’s Health Outreach:</strong> Nov 2, 2025</li>
+            <li><strong>Christmas Carol Service:</strong> Dec 24, 2025</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERMONS -->
+<section id="sermons" class="page">
+    <div class="container">
+      <h2>Sermons</h2>
+      <div class="sermon-list" style="margin-top:12px">
+  
+        <div class="card sermon-item">
+          <h4>Hope in Hard Times</h4>
+          <p class="meta">Pastor — Sep 21, 2025</p>
+          <video controls width="100%">
+            <source src="sermon1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <audio controls style="margin-top:10px;width:100%">
+            <source src="sermon1.mp3" type="audio/mpeg">
+            Your browser does not support the audio tag.
+          </audio>
+          <p><a href="#" class="link">Download notes</a></p>
+        </div>
+  
+        <div class="card sermon-item">
+          <h4>Faith that Moves</h4>
+          <p class="meta">Pastor — Sep 14, 2025</p>
+          <video controls width="100%">
+            <source src="sermon2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <audio controls style="margin-top:10px;width:100%">
+            <source src="sermon2.mp3" type="audio/mpeg">
+            Your browser does not support the audio tag.
+          </audio>
+        </div>
+  
+        <div class="card sermon-item">
+          <h4>Walking in the Light of Christ</h4>
+          <p class="meta">Pastor — Aug 30, 2025</p>
+          <video controls width="100%">
+            <source src="sermon3.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <audio controls style="margin-top:10px;width:100%">
+            <source src="sermon3.mp3" type="audio/mpeg">
+            Your browser does not support the audio tag.
+          </audio>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+  
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="card" style="margin-top:12px">
+          <div class="contact-grid">
+            <div>
+              <p><strong>Address:</strong> Mount Sinai Assembly, Upper Weija, Accra — Ghana</p>
+              <p><strong>Phone:</strong> +233 24 123 4567</p>
+              <p><strong>Email:</strong> <a href="mailto:info@mountsinaiassembly.org" class="link">info@mountsinaiassembly.org</a></p>
+            </div>
+            <div>
+              <form id="contact-form">
+                <label class="muted">Full name</label><br>
+                <input name="name" required placeholder="Your name"><br><br>
+                <label class="muted">Email</label><br>
+                <input name="email" type="email" required placeholder="you@example.com"><br><br>
+                <label class="muted">Message</label><br>
+                <textarea name="message" rows="5" required placeholder="Your message"></textarea><br><br>
+                <button type="submit">Send Message</button>
+                <div id="contact-note" class="notice" style="display:none">Thanks — your message was received (demo).</div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px" class="card">
+          <h3>Find Us</h3>
+          <p class="muted">Map placeholder — replace with Google Maps iframe in production</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIVING -->
+    <section id="giving" class="page">
+      <div class="container">
+        <h2>Giving</h2>
+        <div class="min-grid" style="margin-top:12px">
+          <div class="min-card card">
+            <h4>Mobile Money</h4>
+            <p><strong>MTN Momo:</strong> +233 24 123 4567</p>
+            <p><strong>Reference:</strong> Offering / Tithe / Donation</p>
+          </div>
+          <div class="min-card card">
+            <h4>Bank Transfer</h4>
+            <p><strong>Bank:</strong> Ecobank Ghana</p>
+            <p><strong>Account Name:</strong> COP Mount Sinai Assembly</p>
+            <p><strong>Account Number:</strong> 1234567890</p>
+            <p><strong>Branch:</strong> Weija</p>
+          </div>
+          <div class="min-card card">
+            <h4>Online Giving (demo)</h4>
+            <form id="giving-form">
+              <label class="muted">Amount (GHS)</label><br>
+              <input name="amount" type="number" min="1" required placeholder="Enter amount"><br><br>
+              <label class="muted">Purpose</label><br>
+              <select name="purpose" required>
+                <option value="tithe">Tithe</option>
+                <option value="offering">Offering</option>
+                <option value="donation">Donation</option>
+              </select><br><br>
+              <button type="submit">Proceed (demo)</button>
+              <div id="give-note" class="notice" style="display:none">Demo: thank you for your generosity.</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> The Church of Pentecost — Mount Sinai Assembly, Upper Weija District • All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS (routing, search, forms, mobile menu) -->
+  <script>
+    (function(){
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // simple SPA routing: show/hide pages
+      const pages = document.querySelectorAll('.page');
+      const navLinks = document.querySelectorAll('#nav-list a');
+      function showPage(id){
+        pages.forEach(p=>p.classList.remove('active'));
+        const page = document.getElementById(id);
+        if(page) page.classList.add('active');
+        // active link
+        navLinks.forEach(a => a.classList.toggle('active', a.dataset.page === id));
+        // close mobile nav if open
+        document.getElementById('nav-list').classList.remove('open');
+        document.getElementById('nav-toggle').setAttribute('aria-expanded','false');
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+
+      // nav clicks
+      navLinks.forEach(a=>{
+        const pageId = a.dataset.page;
+        if(!pageId) return;
+        a.addEventListener('click', e=>{
+          e.preventDefault();
+          showPage(pageId);
+        })
+      });
+
+      // in-page links with data-page attribute (buttons, links)
+      document.querySelectorAll('[data-page]').forEach(el=>{
+        el.addEventListener('click', e=>{
+          e.preventDefault();
+          const id = el.getAttribute('data-page');
+          if(id) showPage(id);
+        })
+      });
+
+      // nav toggle for mobile
+      const navToggle = document.getElementById('nav-toggle');
+      navToggle.addEventListener('click', ()=>{
+        const navList = document.getElementById('nav-list');
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+        navList.classList.toggle('open');
+      });
+
+      // search functionality: search page headings/titles
+      const searchInput = document.getElementById('site-search');
+      const searchBtn = document.getElementById('search-btn');
+      searchBtn.addEventListener('click', ()=>{
+        const q = (searchInput.value || '').trim().toLowerCase();
+        if(!q) { alert('Enter a search term.'); return; }
+        // basic search across headings and links
+        const results = [];
+        document.querySelectorAll('h2,h3,h4').forEach(h=>{
+          if(h.textContent.toLowerCase().includes(q)){
+            // find parent page
+            let p = h.closest('.page');
+            if(p) results.push({title:h.textContent, page:p.id});
+          }
+        });
+        if(results.length){
+          showPage(results[0].page);
+          alert('Found: ' + results[0].title + ' (navigated)');
+        } else {
+          alert('No results found (try a different keyword).');
+        }
+      });
+
+      // contact form demo
+      const contactForm = document.getElementById('contact-form');
+      if(contactForm){
+        contactForm.addEventListener('submit', e=>{
+          e.preventDefault();
+          document.getElementById('contact-note').style.display = 'block';
+          contactForm.reset();
+        });
+      }
+      // giving form demo
+      const giveForm = document.getElementById('giving-form');
+      if(giveForm){
+        giveForm.addEventListener('submit', e=>{
+          e.preventDefault();
+          document.getElementById('give-note').style.display = 'block';
+          giveForm.reset();
+        });
+      }
+
+      // clicking logo/home anchor -> go home
+      document.getElementById('home-link').addEventListener('click', e=>{
+        e.preventDefault(); showPage('home');
+      });
+
+      // init: show home
+      showPage('home');
+    })();
+  </script>
+</body>
+</html>
